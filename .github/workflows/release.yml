@@ -62,9 +62,10 @@ jobs:
           $exe = "dist\StartupLens.exe"
           if (-not (Test-Path $exe)) { throw "exe missing" }
           & $exe --version
-          & $exe --cli scan . --min-size 1MB --quiet | Out-Host
-          if ($LASTEXITCODE -ne 0) { throw "cli smoke test failed" }
-
+          $json = Join-Path $env:RUNNER_TEMP "startup.json"
+          & $exe --cli list --quiet --json $json | Out-Host
+          if ($LASTEXITCODE -ne 0) { throw "cli list failed" }
+          if (-not (Test-Path $json)) { throw "json report not written" }
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
