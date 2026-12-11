@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StartupLens — every Windows autostart entry, including the hidden ones</title>
+<meta name="description" content="Portable Windows autostart manager: registry Run/RunOnce, Startup folders, logon tasks, auto-start services. One table, reversible on/off switch, JSON export. 7 MB, no installer.">
+<meta property="og:title" content="StartupLens — see every program that starts with Windows">
+<meta property="og:description" content="Task Manager shows half of them. StartupLens lists registry, Startup folders, logon tasks and services — and toggles each one reversibly.">
+<meta property="og:image" content="https://raw.githubusercontent.com/Gbot9/StartupLens/main/docs/screenshot.png">
+<style>
+  :root{--ink:#111827;--paper:#f5f6fa;--card:#fff;--muted:#6b7280;--accent:#4338ca;--danger:#b91c1c;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.6 "Segoe UI",system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+  a{color:var(--accent)}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+  header{background:linear-gradient(160deg,#111827 0%,#241f5e 100%);color:#fff;padding:56px 0 44px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .brand img{width:56px;height:56px;border-radius:12px}
+  h1{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:18px 0 10px;letter-spacing:-.02em}
+  .lede{font-size:clamp(16px,2vw,19px);color:#cbd5e1;max-width:680px;margin:0 0 26px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;
+       padding:14px 22px;border-radius:10px}
+  .btn:hover{background:#3730a3}
+  .btn.ghost{background:transparent;border:1px solid #4b5563;color:#e5e7eb}
+  .meta{margin-top:16px;font-size:13px;color:#94a3b8}
+  .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:38px 0}
+  .card{background:var(--card);border:1px solid #e5e7f0;border-radius:var(--radius);padding:20px}
+  .card h3{margin:0 0 6px;font-size:16px}
+  .card p{margin:0;color:var(--muted);font-size:14px}
+  h2{font-size:24px;letter-spacing:-.01em;margin:36px 0 14px}
+  .shot{width:100%;border-radius:var(--radius);border:1px solid #dfe3ee;box-shadow:0 18px 40px -22px rgba(17,24,39,.45)}
+  table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);
+        border:1px solid #e5e7f0;border-radius:var(--radius);overflow:hidden}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #eef1f8}
+  th{background:#eceefa;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#4b5563}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  code,pre{font-family:"Cascadia Mono",Consolas,monospace;font-size:13px}
+  pre{background:#111827;color:#e5e7eb;padding:16px;border-radius:12px;overflow:auto}
+  .pill{display:inline-block;background:#e0e7ff;color:#3730a3;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}
+  footer{color:var(--muted);font-size:13px;padding:40px 0 60px;border-top:1px solid #e5e7f0;margin-top:40px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <img src="icon.png" alt="StartupLens icon">
+      <strong style="font-size:18px">StartupLens</strong>
+      <span class="pill">v1.0.0</span>
+    </div>
+    <h1>Task Manager shows half your startup apps.<br>Here is the other half.</h1>
+    <p class="lede">Registry <code>Run</code>/<code>RunOnce</code> (four hives/views), both Startup
+      folders, logon scheduled tasks, and auto-start services — in one table, each with a
+      reversible on/off switch.</p>
+    <div class="cta">
+      <a class="btn" href="https://github.com/Gbot9/StartupLens/releases/latest">Download for Windows</a>
+      <a class="btn ghost" href="https://github.com/Gbot9/StartupLens">View source (MIT)</a>
+    </div>
+    <p class="meta">Windows 10/11 x64 · 6.7 MB · unsigned (SHA256 in the release) · MIT</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <img class="shot" src="screenshot.png" alt="StartupLens table: status, source, command, target check">
+
+  <div class="grid">
+    <div class="card"><h3>All four sources</h3><p>Registry Run + RunOnce (HKCU, HKLM, 32-bit), Startup folders, logon/boot tasks, optional services.</p></div>
+    <div class="card"><h3>Dead entries flagged</h3><p>Rows whose exe no longer exists are marked — 8 of 34 on the machine this was built on.</p></div>
+    <div class="card"><h3>Reversible switch</h3><p>Values move to a <code>Disabled</code> subkey, files to a <code>Disabled</code> folder. Nothing is deleted.</p></div>
+    <div class="card"><h3>JSON for scripts</h3><p><code>--cli list --json</code> gives id, source, command, status and target existence per row.</p></div>
+  </div>
+
+  <h2>What it looks at</h2>
+  <table>
+    <thead><tr><th>Source</th><th>What Task Manager shows</th><th>What StartupLens adds</th></tr></thead>
+    <tbody>
+      <tr><td>Registry Run / RunOnce</td><td>partially</td><td>RunOnce, 32-bit <code>Wow6432Node</code> view, disabled entries</td></tr>
+      <tr><td>Startup folders</td><td>yes</td><td>all-users folder, entries you previously disabled</td></tr>
+      <tr><td>Scheduled tasks (logon / boot)</td><td class="num">no</td><td>full list with trigger type</td></tr>
+      <tr><td>Auto-start services</td><td class="num">no</td><td>optional 247-row view on a typical install</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Measured</h2>
+  <table>
+    <thead><tr><th>Operation</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>Full catalog (registry + folders + tasks)</td><td>34 entries in 3.8 s</td></tr>
+      <tr><td>Including auto-start services</td><td>281 entries in 3.8 s</td></tr>
+      <tr><td>Targets that no longer exist</td><td>8 flagged</td></tr>
+      <tr><td>Test suite</td><td>9/9 pass</td></tr>
+    </tbody>
+  </table>
+  <p class="meta">i5-10210U · 24 GB RAM · NVMe SSD · Windows 10 19045. Most of the 3.8 s is <code>schtasks</code>.</p>
+
+  <h2>Commands</h2>
+  <pre>StartupLens.exe --cli list --json startup.json
+StartupLens.exe --cli disable --id "reg:Run (HKCU):Discord"
+StartupLens.exe --cli enable  --id "reg:Run (HKCU):Discord"</pre>
+
+  <h2>What it doesn’t do</h2>
+  <div class="grid">
+    <div class="card"><h3>No deleting</h3><p>Everything is moved, not removed. Undo is the same button.</p></div>
+    <div class="card"><h3>No cloud lookups</h3><p>No signature or VirusTotal check — that needs the network, and this tool has no network code.</p></div>
+    <div class="card"><h3>No “tune-up”</h3><p>It reports what exists and flips switches. You decide what should start.</p></div>
+  </div>
+</main>
+
+<footer class="wrap">
+  <p>StartupLens is MIT-licensed, stdlib Python + tkinter, packaged with PyInstaller.
+     Source and releases: <a href="https://github.com/Gbot9/StartupLens">github.com/Gbot9/StartupLens</a>.</p>
+</footer>
+</body>
+</html>

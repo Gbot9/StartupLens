@@ -1,0 +1,45 @@
+{
+  "name": "StartupLens",
+  "slug": "startuplens",
+  "repo": "StartupLens",
+  "version": "1.0.0",
+  "tagline": "See every program that starts with Windows - including the ones Task Manager hides.",
+  "description": "Portable Windows autostart manager: registry Run/RunOnce, Startup folders, logon scheduled tasks and auto-start services in one table, with a reversible on/off switch and JSON export.",
+  "homepage": "",
+  "license": "MIT",
+  "platform": "Windows 10/11 x64",
+  "author": "Gbot9",
+  "topics": [
+    "startup-manager",
+    "autostart",
+    "autoruns",
+    "startup-programs",
+    "windows",
+    "windows-11",
+    "task-scheduler",
+    "services",
+    "portable",
+    "system-tools"
+  ],
+  "keywords": [
+    "startup programs windows 11",
+    "manage startup apps",
+    "autoruns alternative",
+    "disable startup programs",
+    "what starts with windows",
+    "scheduled task logon",
+    "autostart manager portable"
+  ],
+  "assets": {
+    "exe": "dist/StartupLens.exe",
+    "zip": "dist/StartupLens-1.0.0-win64.zip",
+    "sums": "dist/SHA256SUMS.txt",
+    "screenshot": "docs/screenshot.png"
+  },
+  "launch": {
+    "hn_title": "Show HN: StartupLens - every Windows autostart entry, including the hidden ones",
+    "reddit_subreddits": ["r/software", "r/Windows11", "r/sysadmin", "r/techsupport"],
+    "product_hunt_tagline": "See and disable every program that starts with Windows",
+    "x_hook": "Task Manager shows half of your startup apps. The registry, Startup folders, logon tasks and services hold the rest. StartupLens lists all four and toggles them reversibly."
+  }
+}

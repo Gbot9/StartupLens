@@ -1,0 +1,9 @@
+﻿# build output (exe ships as a release asset, never in git)
+dist/
+build/
+*.spec
+build.log*
+out/
+__pycache__/
+*.pyc
+.venv/
