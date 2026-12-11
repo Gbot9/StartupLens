@@ -140,7 +140,7 @@ the 34 real autostart entries. Tick the box when you want the full picture.
 **Does disabling a task require admin?** No, for tasks created for the current user. Tasks owned by
 SYSTEM will refuse and the row will report the failure.
 
-## Privacy
+**How are the screenshots made?**`n`n`docs/screenshot.png` is rendered straight from the running window with `PrintWindow` into an offscreen bitmap - it is never a screen capture, so it cannot contain anything but the app itself. Regenerate with `python assets\shot.py --exe --demo`; `tests/test_capture_safety.py` enforces that.`n`n## Privacy
 
 Local only. Your program list never leaves the machine.
 
